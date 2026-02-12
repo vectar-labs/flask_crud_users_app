@@ -1,0 +1,11 @@
+{% extends "layout.html" %} {% block content %}
+
+<h2>This is the home page</h2>
+{% for user in users %}
+<div>
+  <h4>{{ user.username }}</h4>
+  <p>{{ user.email }}</p>
+  <a href="{{ url_for('user_detail', user_id=user.id) }}">View Details</a>
+  <a href="{{ url_for('edit_user', user_id=user.id) }}">Edit</a>
+</div>
+{% endfor %} {% endblock content %}
